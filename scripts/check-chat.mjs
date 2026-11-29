@@ -21,7 +21,7 @@ const cases = [
   ["Tell me about ClinicalBrief", R.cb, "FHIR"],
   ["What is StudentHub?", R.sh, "Supabase"],
   ["Tell me about Traffic AI", R.traffic, "Approximately 42%"],
-  ["How fast is AccessVision under load?", R.av, "73%"],
+  ["How fast is AccessVision under load?", R.av, "92%"],
   ["What is on your github?", R.contact],
   ["Tell me about the world of AI", R.none],
   ["Can you highlight your strengths?", R.none],
@@ -67,7 +67,7 @@ const cases = [
 ];
 
 // KOS-06: unverified claims that must never appear in any reply ("300+", "30%", "20%", "50+", "40%", "largest").
-// Bounded so real project metrics like "73%" or "100%" don't match.
+// Bounded so real project metrics like "92%" or "100%" don't match.
 const KOS06 = [/(^|[^\d])300\+/, /(^|[^\d.])(20|30|40)%/, /(^|[^\d])50\+/, /largest/i];
 const kosHit = (reply = "") => KOS06.find((re) => re.test(reply));
 

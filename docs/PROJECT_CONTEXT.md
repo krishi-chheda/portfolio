@@ -18,7 +18,7 @@ Principle: *featured projects tell the story, everything else supports it.*
 `FEATURED` in `src/lib/portfolio.ts` is the single list (owner decision 2026-11-19: exactly these four, in both modes). StudentHub and the supporting repos (AuraLens-AI, f1-telemetry-ai-dashboard, fastapi_backend, video-splitter) appear as `MORE_PROJECTS` in Classic's "More from the archive" and in Ask Krishi.
 
 **Evidence rule:** every published claim must trace to a repo, README or owner confirmation.
-- **AccessVision:** metrics from the repo README benchmark (50 Locust users: p95 8,920→2,406 ms (73%), success 11.2%→100%, detection 1,450→176 ms) and project_showcase.md (~4MB→~150KB).
+- **AccessVision:** YOLOv8 latency 8.4s→668ms (92%) under concurrent load testing (owner-confirmed 2026-11-29, matches resume and LinkedIn; the README's older p95 8,920→2,406 ms / detection 1,450→176 ms figures are not used), success 11.2%→100% under 50 Locust users (README), Nano vs Small 35 vs 81 ms on CPU, and project_showcase.md (~4MB→~150KB).
 - **ClinicalBrief:** scoped to the current repo: FHIR R4 ingestion, provenance, rule-based note extraction, a human review queue, a grounded local-LLM copilot, FHIR export, Supabase Postgres + RLS. Research prototype on synthetic data. No Whisper, GPT-4o or audio.
 - **StudentHub:** Next 14, Supabase, Tailwind, Eventbrite, Foursquare, ABS data.
 - **Traffic AI:** only "approximately 42% reduction in waiting time" plus the stack.

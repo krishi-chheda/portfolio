@@ -83,9 +83,9 @@ export interface ImpactMetric {
   source: string;
 }
 
-// Every figure here is traceable: AccessVision README benchmark table, ClinicalBrief README, owner-confirmed Traffic AI result.
+// Every figure here is traceable: owner-confirmed AccessVision latency (matches resume/LinkedIn) and README benchmark, ClinicalBrief README, owner-confirmed Traffic AI result.
 export const impactLog: ImpactMetric[] = [
-  { value: "73%", label: "grounded-query p95 latency cut under 50-user load", source: "AccessVision" },
+  { value: "92%", label: "YOLOv8 latency cut under concurrent load testing", source: "AccessVision" },
   { value: "11.2%→100%", label: "request success rate under concurrent load", source: "AccessVision" },
   { value: "~42%", label: "reduction in waiting time with density-based signals", source: "Traffic AI" },
   { value: "35,103", label: "synthetic clinical notes searchable with access scoping", source: "ClinicalBrief" },
@@ -98,7 +98,7 @@ export const projectsData: Project[] = [
     subtitle: "AI Accessibility Assistant",
     role: "AI & Computer Vision Developer",
     description: "Mobile PWA camera assistant for visually impaired users that describes scenes aloud and answers spoken follow-up questions using grounded multimodal reasoning (YOLOv8 + BLIP).",
-    keyOutcome: "Cut grounded-query p95 latency by 73% (8.9s → 2.4s) and raised request success from 11.2% to 100% in 50-user Locust load tests.",
+    keyOutcome: "Cut YOLOv8 latency by 92% (8.4s → 668ms) under concurrent load testing and raised request success from 11.2% to 100% with 50 concurrent Locust users.",
     techStack: ["Python", "FastAPI", "Next.js", "YOLOv8", "BLIP", "Web Speech API"],
     githubUrl: "https://github.com/krishi-chheda/AccessVision",
     liveUrl: "https://access-vision-xi.vercel.app",
@@ -125,8 +125,7 @@ export const projectsData: Project[] = [
     },
     impact: {
       achievements: [
-        "Grounded-query p95 latency reduced from 8,920 ms to 2,406 ms (73%) under 50 concurrent Locust users.",
-        "Object-detection latency reduced from 1,450 ms to 176 ms (87%) in the same load test.",
+        "YOLOv8 latency reduced from 8.4s to 668ms (92%) under concurrent load testing.",
         "API success rate raised from 11.2% to 100% under 50 concurrent users.",
         "Scene narration filters out objects BLIP mentions that detection does not support."
       ],
@@ -137,7 +136,7 @@ export const projectsData: Project[] = [
     },
     whyBuilt: "General vision-language models describe whole scenes generically. A visually impaired user usually needs a specific answer (what is this object, what colour is it, what does this label say) quickly and without invented details. I wanted a voice-first assistant that answers those targeted questions reliably.",
     architectureExplain: "A Next.js PWA captures and compresses frames in the browser and sends them through an API proxy to a FastAPI backend. An intent router picks the execution path: object, colour and count questions go to YOLOv8, whose bounding box is cropped and passed to BLIP VQA, while general descriptions use BLIP captioning. Restricting VQA to the crop keeps background clutter out of the answer.",
-    challenge: "Under 50 concurrent users the unoptimised backend completed only 11.2% of requests, and p95 latency reached 8.9s. Offloading model passes to thread pools, adding concurrency semaphores and an inference cache, and resizing images in the browser brought the success rate to 100% and p95 latency to 2.4s.",
+    challenge: "Under 50 concurrent users the unoptimised backend completed only 11.2% of requests, and YOLOv8 latency reached 8.4s. Offloading model passes to thread pools, adding concurrency semaphores and an inference cache, and resizing images in the browser brought the success rate to 100% and YOLOv8 latency down to 668ms.",
     tradeOffs: "Grounding answers on a cropped region trades breadth for reliability: questions about the wider scene fall back to general captioning, which is less precise. Benchmarking YOLOv8 Nano against Small showed Small at about 2.3x the CPU latency (81 ms vs 35 ms) in exchange for better localisation.",
     futureImprovement: "Port YOLO to ONNX and run it in the browser via WebAssembly to remove the server round trip, then add a navigation mode that announces path obstructions, and multi-language speech."
   },
